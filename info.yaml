@@ -21,6 +21,8 @@ project:
     - "alu_ops.svh"
     - "alu.sv"
     - "control.sv"
+    - "cpu_spi_top.sv"
+    - "cpu_top.sv"
     - "dmem.sv"
     - "imem.sv"
     - "pc.sv"
