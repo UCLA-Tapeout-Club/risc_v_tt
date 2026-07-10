@@ -11,13 +11,13 @@ project:
   tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
 
   # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_ucla_mod_riscv"
+  top_module:  "tt_um_spi_reg_bank"
 
   # List your project's source files here.
   # Source files must be in ./src and you must list each source file separately, one per line.
   # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
   source_files:
-    - "tt_um_ucla_mod_riscv.sv"
+    - "tt_um_spi_reg_bank.sv"
     - "alu_ops.svh"
     - "alu.sv"
     - "control.sv"
@@ -25,6 +25,9 @@ project:
     - "imem.sv"
     - "pc.sv"
     - "rf.sv"
+    - "run_controller.sv"
+    - "spi_slave.sv"
+    - "synchronizer.sv"
 
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
@@ -40,23 +43,23 @@ pinout:
   ui[7]: ""
 
   # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
+  uo[0]: "DMEM[0]"
+  uo[1]: "DMEM[1]"
+  uo[2]: "DMEM[2]"
+  uo[3]: "DMEM[3]"
+  uo[4]: "DMEM[4]"
+  uo[5]: "DMEM[5]"
+  uo[6]: "DMEM[6]"
+  uo[7]: "DMEM[7]"
 
   # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
-  uio[2]: ""
-  uio[3]: ""
-  uio[4]: ""
-  uio[5]: ""
-  uio[6]: ""
+  uio[0]: "CS"
+  uio[1]: "MOSI"
+  uio[2]: "MISO"
+  uio[3]: "SCK"
+  uio[4]: "DEBUG PC[0]"
+  uio[5]: "DEBUG PC[1]"
+  uio[6]: "CPU_DONE"
   uio[7]: ""
 
 # Do not change!
