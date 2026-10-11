@@ -128,9 +128,9 @@ logic [7:0] received_byte;
 logic byte_done;
 
 assign sclk_rise = ~cs_n_sync & ~sclk_prev & sclk_sync;
-// Append that fucker
+// Append it
 assign received_byte = {rx_shift[6:0], mosi_sync};
-// That fucker is full
+// Full
 assign byte_done = sclk_rise & (bit_count == 3'd7);
 
 always_ff @(posedge clk or negedge rst_n) begin
